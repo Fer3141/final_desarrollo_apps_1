@@ -1,24 +1,18 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Stack } from "expo-router";
+import { StyleSheet, View } from "react-native";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function Layout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    <View style={styles.container}>
+      <Stack screenOptions={{ headerStyle: { backgroundColor: "#e3f2fd" } }}>
+        <Stack.Screen name="index" options={{ title: "Login" }} />
+        <Stack.Screen name="registrar" options={{ title: "Registro" }} />
+        <Stack.Screen name="paises" options={{ title: "Países" }} />
+        <Stack.Screen name="pais" options={{ title: "Detalle" }} />
+        <Stack.Screen name="guardado" options={{ title: "Guardados" }} />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({ container: { flex: 1 } });
